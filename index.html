@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium CBT - Education Officers Cadre CBT Mock Examinations</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+/* Mobile-safe patch */
+@media (max-width: 820px){
+  html,body{overflow-x:hidden !important}
+  body{padding-bottom:max(16px, env(safe-area-inset-bottom)) !important}
+  .shell,.container{padding:12px !important;padding-bottom:24px !important}
+  .hero,.card{padding:16px !important;border-radius:20px !important}
+  .layout,.exam-layout,.grid,.authGrid,.resultGrid,.gl-cards,.summary-grid{grid-template-columns:1fr !important}
+  .dashboard,.topbar{position:static !important;top:auto !important;grid-template-columns:1fr !important;align-items:stretch !important}
+  .metric,.timer,.timerBox{min-height:auto !important}
+  .question-card{min-height:auto !important;padding-bottom:18px !important;overflow:visible !important}
+  .questionText,.question-text{font-size:1rem !important;line-height:1.65 !important;word-break:break-word}
+  #optionsBox{display:grid !important;gap:10px !important}
+  .option{padding:12px !important;align-items:flex-start !important}
+  .navRow,.nav-row{position:static !important;display:grid !important;grid-template-columns:1fr !important;gap:10px !important;margin-top:16px !important}
+  .navRow .btn,.nav-row .btn,.navRow button,.nav-row button,.finishBtn,#prevBtn,#nextBtn,#finishBtn{width:100% !important;min-height:48px !important}
+  .palette{position:static !important;top:auto !important;order:2 !important}
+  .pal-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .setup{max-width:none !important}
+  input,select,button{font-size:16px !important}
+}
+@media (max-width: 480px){
+  .shell,.container{padding:10px !important}
+  .hero h1{font-size:1.35rem !important}
+  .questionText,.question-text{font-size:.98rem !important}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .pal-btn{height:40px !important}
+}
+
+</style>
+  <script>
+window.QUESTION_BANK = {
+  "GL 7-10": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the National Policy on Education (2013), what is the prescribed medium of instruction for a child in the first three years of Primary Education in a monolingual community?",
+      "options": [
+        "English Language exclusively",
+        "The language of the immediate environment",
+        "French and English Language",
+        "Nigerian Pidgin English"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy stipulates that the medium of instruction in Primary School shall be the language of the immediate environment for the first three years, with English being taught as a subject during this period."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 7-10",
+      "question": "In line with the 6th Edition of the National Policy on Education, what is the mandated ratio for the weighting of Continuous Assessment (C.A.) and School Examinations for advancement between classes?",
+      "options": [
+        "30:70",
+        "50:50",
+        "60:40",
+        "40:60"
+      ],
+      "correctAnswer": "D",
+      "explanation": "The policy states that continuous assessment and school examinations shall be on a ratio of 40:60 and used as the basis for advancement from one class to another."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An Education Officer (GL 09) is reviewing a series of minutes in a student’s disciplinary file and encounters the abbreviation \"K.I.V.\" written by a superior. What is the correct professional interpretation of this instruction?",
+      "options": [
+        "Knowledge Is Vital; the officer should study the file more.",
+        "Keep In View; the matter is to be monitored but not closed yet.",
+        "Key In Volume; the record should be entered into the ledger.",
+        "Kindly Issue Voucher; a financial payment is required."
+      ],
+      "correctAnswer": "B",
+      "explanation": "In Nigerian Civil Service practice, \"K.I.V.\" is an official abbreviation meaning \"Keep In View,\" indicating that a matter should be monitored for future action."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 7-10",
+      "question": "To ensure teacher quality and professional standards, the National Policy on Education mandates that every newly recruited teacher in Nigeria must undergo:",
+      "options": [
+        "A mandatory six-month teaching practice",
+        "A formal process of induction",
+        "Immediate promotion to the next grade level",
+        "An overseas training tour"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 5 (97a) of the NPE states that all newly recruited teachers shall undergo a formal process of induction to maintain professional standards."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: During a routine inspection of a school’s administrative block, an Education Officer observes that original payment vouchers and paper money registers are stored in an unlocked wooden cabinet. For how long must these specific accounting records be retained before they can be considered for destruction?",
+      "options": [
+        "Two years",
+        "Five years",
+        "Seven years",
+        "Permanently"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Official financial protocols state that original payment vouchers and paper money registers must be retained for seven years after use before being eligible for destruction."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 7-10",
+      "question": "Which body is constitutionally and policy-mandated to register and regulate the teaching profession and practice in Nigeria?",
+      "options": [
+        "Nigerian Union of Teachers (NUT)",
+        "National Teachers' Institute (NTI)",
+        "Teachers' Registration Council of Nigeria (TRCN)",
+        "National Universities Commission (NUC)"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The TRCN is the statutory body responsible for the registration and regulation of teachers and their professional practice at all levels of the education system."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A classroom teacher is observed delivering a 40-minute lesson where students are only required to copy notes from the chalkboard without any activity or exploration. This teaching style contradicts which specific instructional requirement of the National Policy on Education?",
+      "options": [
+        "Teaching shall be activity-based, experiential, and IT-supported.",
+        "Teaching shall be centered on the teacher for maximum control.",
+        "Every child must be taught in English Language for all six years of Primary.",
+        "Lessons must be purely theoretical to ensure curriculum coverage."
+      ],
+      "correctAnswer": "A",
+      "explanation": "The NPE emphasizes that to realize educational goals, teaching shall be practical, activity-based, experiential, and IT-supported."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 7-10",
+      "question": "Under the rules governing discipline in the Public Service, which of the following acts is classified as \"Serious Misconduct\" that could lead to dismissal?",
+      "options": [
+        "Occasional late coming to class",
+        "Falsification of records",
+        "Being a member of a registered trade union",
+        "Applying for a study leave without pay"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Falsification of records is categorized as a specific act of very serious wrongdoing or improper behavior (Serious Misconduct) which can lead to dismissal."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 7-10",
+      "question": "The FCT Education Secretariat is headed by a Mandate Secretary. Within the Nigerian administrative hierarchy, this office is equivalent to which of the following in a State?",
+      "options": [
+        "A Director in the Ministry",
+        "A Permanent Secretary",
+        "A State Commissioner of Education",
+        "A Local Government Chairman"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The FCT Education Secretariat is a self-accounting entity headed by a Mandate Secretary who is the equivalent of a Commissioner in a State Ministry of Education."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A Principal is preparing a document to formally hand over duties to a successor. According to administrative guidelines, in how many copies (at minimum) must the \"Handing Over Note\" be prepared?",
+      "options": [
+        "Original only",
+        "Duplicate (2 copies)",
+        "Triplicate (3 copies)",
+        "Quadruplicate (4 copies)"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Handing over notes in the public service are traditionally prepared and distributed in triplicate to ensure records are available for the officer handing over, the officer taking over, and the headquarters EDUCATION OFFICERS CADRE (GL 7–10) CBT PROMOTION EXAMINATION SIMULATION: BATCH 2"
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 7-10",
+      "question": "In accordance with Section 7 (123c) of the National Policy on Education (2013), what is the mandated teacher-pupil ratio for Special Schools to ensure effective inclusive education?",
+      "options": [
+        "1:35",
+        "1:25",
+        "1:10",
+        "1:40"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The policy specifically mandates a lower teacher-pupil ratio of 1:10 for special schools to accommodate the unique needs of learners with disabilities."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 7-10",
+      "question": "In the Nigerian Public Service, a Memorandum (Memo) is a specialized form of official communication required specifically when:",
+      "options": [
+        "A student is being recommended for a national award.",
+        "A matter of policy is being referred to the Cabinet for a directive.",
+        "A teacher is replying to a query for late coming.",
+        "An officer is applying for annual leave."
+      ],
+      "correctAnswer": "B",
+      "explanation": "According to administrative procedures, a Memorandum is the designated format used when policy matters require a directive from the Cabinet."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An Education Officer II (GL 08) is tasked with preparing the Annual Performance Evaluation Report (APER) for a Clerical Assistant (GL 03) who works directly under them. According to the guidelines, the reporting officer must be:",
+      "options": [
+        "At least two grade levels above the officer being reported on.",
+        "At least one substantive grade above the officer being reported on.",
+        "On the same grade level as the officer being reported on.",
+        "A Director from a different department."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Guidelines for performance reporting stipulate that a reporting officer must be at least one substantive grade above the officer being reported on and be their immediate supervisor."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the National Policy on Education, which of the following is the minimum qualification required for entry into the teaching profession in Nigeria?",
+      "options": [
+        "West African Senior School Certificate (WASSC)",
+        "Bachelor’s Degree in Education (B.Ed)",
+        "Nigeria Certificate in Education (NCE)",
+        "Master’s Degree in Educational Planning"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 5 (92b) of the NPE states that the minimum qualification for entry into the teaching profession shall be the Nigeria Certificate in Education (NCE)."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: During an election cycle, an Education Officer is found actively organizing a political rally and distributing campaign materials for a specific candidate. Under the Public Service Rules, this act of \"Engaging in partisan political activities\" is classified as:",
+      "options": [
+        "General Inefficiency",
+        "A minor lapse in judgment",
+        "Serious/Gross Misconduct",
+        "A professional ethical privilege"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Engaging in partisan political activities is listed as a specific act of Serious Misconduct, which can lead to dismissal from the service."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A Registry Clerk is indexing the personal file of an officer named Z. S. Usman-Adamu. According to standard indexing rules in the public service, how should this name be recorded on the index card?",
+      "options": [
+        "Usman-Adamu, Z. S.",
+        "Z. S. Usman-Adamu",
+        "Adamu, Z. S. Usman",
+        "Officer Usman-Adamu"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Standard indexing procedures require that hyphenated names be shown under the second part of the surname (e.g., Adamu, Z. S. Usman) to maintain strict alphabetical order."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 7-10",
+      "question": "The National Policy on Education recognizes Information Technology (IT) as a prominent tool for the \"knowledge-driven world.\" At which level of education does the government mandate that teaching shall be activity-based and IT-supported?",
+      "options": [
+        "Only at the University level",
+        "At the Basic Education level (Primary and Junior Secondary)",
+        "Only for Vocational Enterprise Institutions",
+        "Exclusively for Federal Unity Colleges"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy emphasizes that for Basic Education to be effective, teaching shall be practical, activity-based, experiential, and IT-supported."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 7-10",
+      "question": "The FCT Secondary Education Board (SEB) was created in 2004 with a specific vision to prepare children for purposeful life and higher education. This mandate focuses on FCT children within which age bracket?",
+      "options": [
+        "0 – 5 years",
+        "6 – 12 years",
+        "15 – 18 years",
+        "20 – 25 years"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The vision of the FCT SEB is to provide qualitative senior secondary education for children between the ages of 15 and 18 years."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An officer is assigned the duty of holding the original keys to a school’s strong-room. According to government protocol for the safe keeping of keys, what is a primary restriction on this officer?",
+      "options": [
+        "The officer can give the keys to a student to open the safe.",
+        "The officer should hold both the original and duplicate keys.",
+        "The keys must never leave the officer’s personal possession except when officially handed over.",
+        "The officer must leave the keys in the lock overnight for easy access."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Officers holding keys to strong-rooms or safes are personally responsible for their safe custody; keys must not leave their personal possession to prevent unauthorized copying or theft."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 7-10",
+      "question": "Which document is defined as \"the official record of the proceedings of a meeting,\" providing a legal record of business transacted and decisions reached?",
+      "options": [
+        "A Circular",
+        "A Personal File",
+        "Minutes of Meeting",
+        "A Handing Over Note"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Minutes are officially defined as the record of proceedings and decisions made during a meeting, serving as a vital tool for record-keeping and policy implementation EDUCATION OFFICERS CADRE (GL 7–10) CBT PROMOTION EXAMINATION SIMULATION: BATCH 3"
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the National Policy on Education (2013), which of the following is NOT listed as one of the four compulsory cross-cutting subjects for all Senior Secondary School students?",
+      "options": [
+        "English Language",
+        "General Mathematics",
+        "Social Studies",
+        "Civic Education"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 3 (38.1) of the NPE lists the four compulsory cross-cutting subjects as English Language, General Mathematics, Civic Education, and one Trade/Entrepreneurship subject. Social Studies is a Basic Education subject, not a Senior Secondary core requirement."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A school's Registry Assistant is setting up a filing system using the Alphabetical Classification System. If the officer is creating a file for the \"Training\" section, which prefix should be used according to standard administrative practice?",
+      "options": [
+        "TRG",
+        "1001-1250",
+        "E",
+        "T"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under the Alphabetical Classification System, specific letters are allocated to sections; \"Training\" is specifically assigned the letter \"E\" as a prefix."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An Education Officer (GL 08) notices that a subordinate has consistently failed to submit weekly lesson plans for three weeks. Before formal proceedings for General Inefficiency can be commenced, how many written warnings must the officer have received?",
+      "options": [
+        "One formal query",
+        "Two written warnings",
+        "Three written warnings",
+        "Five verbal warnings"
+      ],
+      "correctAnswer": "C",
+      "explanation": "According to the rules governing discipline, before proceedings for removal due to general inefficiency can begin, the officer must have been warned on three occasions in writing."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 7-10",
+      "question": "The Teachers’ Registration Council of Nigeria (TRCN) mandates that newly qualified teachers must serve a specific period of internship before being fully licensed to practice. How long is this internship period?",
+      "options": [
+        "Six months",
+        "One (1) year",
+        "Two (2) years",
+        "Three (3) years"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 5 (100c) of the National Policy on Education states that newly qualified teachers shall serve a period of one (1) year internship."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: During this CBT promotion exam, you encounter a complex question about the \"Fiscal Responsibility Act\" that you are unsure of. According to the standard FCSC exam interface guide, what should you do to ensure you can easily find and review this specific question before final submission?",
+      "options": [
+        "Press \"P\" on the keyboard to pause the timer.",
+        "Write the question number on your palm.",
+        "Click the \"Bookmark\" button to flag the question.",
+        "Click \"Submit\" to see if the system highlights it."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The CBT navigation guide specifies that the \"Bookmark\" button is used to flag questions for revisit or review before final submission."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 7-10",
+      "question": "The FCT Secondary Education Board (SEB) is structured to ensure effective management of senior secondary schools. How many major Divisions does the Board have to carry out its mandate?",
+      "options": [
+        "Five (5)",
+        "Eight (8)",
+        "Ten (10)",
+        "Twelve (12)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The FCT Secondary Education Board has eight (8) major divisions, including Administration, School Services, and Monitoring & Evaluation."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 7-10",
+      "question": "Under government financial protocols for Safe Custody, for how long must electronic and file records of all procurement proceedings be retained after the award of a contract?",
+      "options": [
+        "Ten (10) years",
+        "Seven (7) years",
+        "Five (5) years",
+        "Permanently"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Financial instructions mandate that procurement records (both electronic and physical) be retained for a period of ten years."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A parent arrives at the school premises extremely angry and shouting over a disciplinary action taken against their child. As an Education Officer, you handle the situation by listening calmly and resolving the issue without causing further offense. This professional skill is defined as:",
+      "options": [
+        "Industry",
+        "Anonymity",
+        "Subordination",
+        "Tact"
+      ],
+      "correctAnswer": "D",
+      "explanation": "\"Tact\" is defined as the skillfulness in handling a difficult situation without giving offense to the people involved, which is essential for service efficiency."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 7-10",
+      "question": "The National Policy on Education identifies various categories of Special Needs Persons. Which of the following is specifically recognized as a category requiring customized educational programming?",
+      "options": [
+        "Pupils from monolingual communities",
+        "Students in Vocational Enterprise Institutions",
+        "Albinos (due to vision and skin problems)",
+        "Officers on secondment"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 7 (118j) specifically includes \"Albinos (Vision and Skin Problems, Lack of Self-esteem...)\" as a recognized category of Special Needs Persons."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 7-10",
+      "question": "In the Nigerian Public Service, the term \"Accounting Officer\" specifically refers to:",
+      "options": [
+        "The most senior Accountant in the Finance Department.",
+        "The Permanent Secretary or Head of an Extra-Ministerial Office.",
+        "Any officer who holds a cash box or imprest.",
+        "The Auditor-General of the Federation."
+      ],
+      "correctAnswer": "B",
+      "explanation": "In the context of government financial regulations, the \"Accounting Officer\" is the Permanent Secretary or Head of an extra-ministerial office who is in full control of and responsible for the ministry's resources EDUCATION OFFICERS CADRE (GL 7–10) CBT PROMOTION EXAMINATION SIMULATION: BATCH 4"
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An Education Officer II (GL 08) is serving as the immediate supervisor to an Assistant Education Officer (GL 07). According to the guidelines for the Annual Performance Evaluation Report (APER), what is the primary requirement for the Education Officer to act as the \"Reporting Officer\"?",
+      "options": [
+        "The officer must have served in the Ministry for at least ten years.",
+        "The officer must be at least one substantive grade above the officer being reported on.",
+        "The officer must be a member of the Junior Staff Committee.",
+        "The officer must have a postgraduate degree in Educational Management."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Guidelines for performance reporting specify that a reporting officer must be at least one substantive grade above the officer being reported on and be their immediate supervisor."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 7-10",
+      "question": "The National Policy on Education (2013) identifies \"Compulsory Cross-Cutting Subjects\" for all Senior Secondary students. Which of the following is NOT classified as a field of study under the Senior Secondary curriculum?",
+      "options": [
+        "Science and Mathematics",
+        "Technology",
+        "Physical and Health Education",
+        "Business Studies"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 3 (37) of the NPE lists the four fields of study as Science and Mathematics, Technology, Humanities, and Business Studies. Physical and Health Education is a subject within the Science and Mathematics field, not a separate field itself."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A Mandate Secretary issues a verbal directive to an Accounting Officer (Permanent Secretary) that has significant financial implications for the Secretariat. According to administrative protocol, what must the Accounting Officer ensure happens for this directive to be valid?",
+      "options": [
+        "The directive must be announced on the national radio.",
+        "The directive must be recorded in the official minutes of the meeting.",
+        "The directive must be conveyed in writing.",
+        "The directive must be approved by the Auditor-General first."
+      ],
+      "correctAnswer": "C",
+      "explanation": "In the Nigerian Public Service, any directive to an Accounting Officer by a Political Head having financial implications must be in writing to ensure accountability and regularize the expenditure."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: During a lesson observation, an Education Officer notes that the teacher has designed a lesson where students are working in small groups to solve a community environmental problem using IT resources. This approach aligns with the National Policy on Education's requirement that teaching shall be:",
+      "options": [
+        "Theoretical and exam-focused.",
+        "Teacher-centered for maximum discipline.",
+        "Activity-based, experiential, and IT-supported.",
+        "Exclusively based on the language of the immediate environment."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The NPE emphasizes that for education to be effective and relevant, teaching shall be practical, activity-based, experiential, and IT-supported."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 7-10",
+      "question": "In the classification and handling of official records, what is the primary objective of maintaining a Numerical Index?",
+      "options": [
+        "To keep files in strict alphabetical order.",
+        "To determine the subject of a file referred to in correspondence by number only.",
+        "To record the names of all officers in a specific department.",
+        "To list all the books available in the school library."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The primary object of a numerical index is to determine the subject or title of a file when it is referred to in correspondence by its number only."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the National Policy on Education, which of the following is a recognized category of Special Needs Persons for whom customized educational programmes are designed?",
+      "options": [
+        "Students in Federal Unity Colleges",
+        "The Gifted and Talented",
+        "Teachers on inter-state transfer",
+        "Officers on initial probation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 7 (118i) of the NPE explicitly recognizes \"the gifted and talented\" as a category of Special Needs Persons requiring customized programming."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An officer is called before a public hearing to explain how the budget allocated for school laboratory equipment was utilized. The officer provides a detailed and transparent report of the expenditures. This act of being \"ready and fond of explaining how one has judiciously managed resources\" is defined as:",
+      "options": [
+        "Industry",
+        "Transparency",
+        "Accountability",
+        "Tact"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Accountability is defined as the state of an officer being able and ready to explain how they have judiciously managed the resources and affairs of their office."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 7-10",
+      "question": "The mandate for the FCT Secondary Education Board (SEB) to manage senior secondary schools in the FCT is derived from which legislative instrument?",
+      "options": [
+        "The FCT Education Act of 1976",
+        "The National Secondary Education Commission Act No. 47 of 1999",
+        "The Teachers’ Registration Council of Nigeria Act",
+        "The Fiscal Responsibility Act of 2007"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The FCT SEB derives its mandate from Part V of the National Secondary Education Commission Act No. 47 of 1999, which deals with the establishment of State Secondary Education Boards."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 7-10",
+      "question": "To maintain professional standards, the National Policy on Education requires that all newly qualified teachers serve a specific period of internship. Upon completion of this period, what is the next professional requirement?",
+      "options": [
+        "Immediate promotion to GL 12",
+        "Full licensing to practice by the TRCN",
+        "Mandatory transfer to a rural school",
+        "Automatic conversion to the Administrative Cadre"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Newly qualified teachers serve a one-year internship. Following this, Section 5 (100b) states that only professionally qualified and registered teachers shall be allowed to practice at all levels."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: You are taking your CBT promotion exam and want to skip the current question and move directly to Question 45. Based on the standard FCSC computer interface guide, how can you achieve this most efficiently?",
+      "options": [
+        "Press \"N\" repeatedly until you reach 45.",
+        "Click the \"Submit\" button and then re-enter the exam.",
+        "Click the \"Question Number\" button for 45 on the navigation panel.",
+        "Wait for the timer to reach zero."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The CBT navigation guide states that you can use the question number button to go directly to any desired question in the exam EDUCATION OFFICERS CADRE (GL 7–10) CBT PROMOTION EXAMINATION SIMULATION: BATCH 5 (FINAL BATCH)"
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A Registry Assistant is using the Alphabetical Classification System to organize files in the Establishment Division. If a file is being created for the \"Posting\" section, what is the correct alphabetical prefix to be assigned according to standard administrative practice?",
+      "options": [
+        "P",
+        "B",
+        "D",
+        "G"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under the Alphabetical Classification System for file organization, the letter \"D\" is specifically allocated as the prefix for the \"Posting\" section."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the National Policy on Education (2013), what is the mandated teacher-pupil ratio for Crèche centers to ensure adequate care and stimulation?",
+      "options": [
+        "1:10",
+        "1:25",
+        "1:35",
+        "1:40"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The NPE (Section 2, 16f) stipulates that Early Child Care Development and Education (ECCDE) centers must adopt a caregiver-infant ratio of 1:10 for Crèches and 1:25 for Nurseries."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: An Education Officer in charge of the school's petty cash finds that there is a significant amount of unused cash in excess of daily requirements at the close of the week. According to financial instructions, what is the correct procedure for handling this excess cash?",
+      "options": [
+        "Store it in a wooden desk drawer until Monday.",
+        "Use it to provide an unofficial loan to a staff member.",
+        "Pay it into the bank account immediately.",
+        "Keep it in a personal wallet for safe custody."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Government financial protocols mandate that any unused cash in excess of daily requirements must be paid into the bank account immediately to ensure security and accountability."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 7-10",
+      "question": "In the Nigerian Public Service, what is the primary purpose of maintaining a Nominal Index in the school registry?",
+      "options": [
+        "To record the financial donations made by alumni.",
+        "To serve as a further aid in locating files by the names of persons or organizations connected with them.",
+        "To list the serial numbers of all textbooks in the library.",
+        "To track the daily attendance of junior staff."
+      ],
+      "correctAnswer": "B",
+      "explanation": "A nominal index is a subsidiary record consisting of cards arranged alphabetically by the names of persons or organizations, serving as an aid to efficiency in locating specific files."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: During a staff meeting, a teacher is found to be working as a full-time consultant for a private firm while still holding a substantive post in the Civil Service. Under the Public Service Rules, \"Holding more than one full-time paid job\" is classified as:",
+      "options": [
+        "General Inefficiency",
+        "A professional privilege",
+        "Serious/Gross Misconduct",
+        "Technical incompetence"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Holding more than one full-time paid job is explicitly listed as an act of Serious Misconduct, which may lead to dismissal."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 7-10",
+      "question": "According to the 2026 Nigerian Current Affairs update, who is the substantive Minister of Education?",
+      "options": [
+        "Nyesom Wike",
+        "Tunji Alausa",
+        "Olawale Edun",
+        "Mohammed Idris"
+      ],
+      "correctAnswer": "B",
+      "explanation": "As of the latest current affairs records (May 2026), Tunji Alausa is the Minister of Education."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: You are preparing an Annual Performance Evaluation Report (APER) for a subordinate and have included adverse comments regarding their punctuality. According to the guidelines, how must these adverse comments be communicated to the officer?",
+      "options": [
+        "Announced during the morning assembly.",
+        "Conveyed to the officer in writing.",
+        "Kept secret until the promotion interview.",
+        "Discussed only with the officer's family."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Performance reporting guidelines require that the substance of any adverse comment on an officer’s work must be conveyed to them in writing to allow for improvement or explanation."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 7-10",
+      "question": "The FCT Secondary Education Board (SEB) is divided into several units for effective management. Which of the following is one of the eight (8) major Divisions of the Board?",
+      "options": [
+        "Department of Foreign Affairs",
+        "Division of Monitoring & Evaluation",
+        "National University Commission Liaison",
+        "Federal High Court Division"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The FCT SEB has eight major divisions, including Monitoring & Evaluation, School Services, and Planning, Research & Statistics."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 7-10",
+      "question": "Scenario: A school's administrative office needs to issue a Circular to all teachers regarding new resumption times. According to administrative procedure, who is the only officer (or their delegated authority) authorized to issue a Circular from a Ministry or Department?",
+      "options": [
+        "The School Gatekeeper",
+        "The Secretary to the Parents Teachers Association",
+        "The Permanent Secretary/Head of Department",
+        "The most junior Education Officer"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Official guidelines state that a circular may never be issued from a ministry unless authorized by the Permanent Secretary, Head of Department, or a specifically delegated officer."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 7-10",
+      "question": "Under the rules governing General Inefficiency, if it is decided that an officer must leave the service due to a consistent failure to perform duties, what is the standard period of notice required?",
+      "options": [
+        "Twenty-four hours",
+        "One week",
+        "One calendar month",
+        "One full year"
+      ],
+      "correctAnswer": "C",
+      "explanation": "In cases of termination for inefficiency, the standard period of notice is one calendar month, unless a different period is specified in the officer's terms of service"
+    }
+  ],
+  "GL 12-14": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As a Principal Education Officer supervising a Junior Secondary School, you observe a teacher using a purely lecture-based method for a Basic Technology class. According to the National Policy on Education (2013) regarding the implementation of the curriculum at the Basic Education level, which instructional directive should you remind the teacher to follow?",
+      "options": [
+        "Teaching shall be primarily theoretical to cover the syllabus before the BECE.",
+        "Teaching shall be practical, activity-based, experiential, and IT-supported.",
+        "Instruction must be delivered exclusively in the language of the immediate environment.",
+        "The teacher should focus on rote memorization of technical definitions."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The National Policy on Education (Section 1, 8b) specifically mandates that to realize educational goals, teaching shall be practical, activity-based, experiential, and IT-supported, particularly at the Basic Education level to ensure functional learning."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the guidelines for the Annual Performance Evaluation Report (APER), what is the mandatory requirement regarding the relationship between the \"Reporting Officer\" and the officer being reported on?",
+      "options": [
+        "The Reporting Officer must have at least ten years of seniority over the subordinate.",
+        "The Reporting Officer must be at least two substantive grade levels above the officer.",
+        "The Reporting Officer must be at least one substantive grade above the officer and be their immediate supervisor.",
+        "The Reporting Officer must be the Director of Administration and Finance (DAF) regardless of the subordinate's unit."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Administrative guidelines stipulate that for an objective assessment, the Reporting Officer must be at least one substantive grade level above the officer being reported on and must be the immediate supervisor who directly oversees their work."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: You are a Senior Education Officer in the Registry Unit. A file named \"Z. S. Usman-Adamu\" needs to be indexed. According to standard Public Service rules for the personal file index, how should this name be correctly recorded on the index card?",
+      "options": [
+        "Usman-Adamu, Z. S.",
+        "Adamu, Z. S. Usman",
+        "Z. S. Usman-Adamu",
+        "Officer Usman-Adamu, Z. S."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Standard indexing protocol for hyphenated names in the Nigerian Public Service requires that the name be shown under the second part of the surname (e.g., Adamu, Z. S. Usman) to maintain alphabetical consistency."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 12-14",
+      "question": "Under the Financial Regulations (2009), what is the specific procedure required if a Political Head (such as a Mandate Secretary) gives a verbal directive to an Accounting Officer that involves significant financial expenditure?",
+      "options": [
+        "The Accounting Officer should implement it immediately to show loyalty.",
+        "The directive must be announced in a general staff meeting first.",
+        "The directive must be conveyed in writing before implementation.",
+        "The Accounting Officer must wait for the next annual budget cycle."
+      ],
+      "correctAnswer": "C",
+      "explanation": "To ensure financial accountability and \"due process,\" any directive given to an Accounting Officer by a Political Head that has financial implications must be in writing."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: A school's Vice Principal (Academics) has consistently failed to submit the termly Continuous Assessment (C.A.) moderation reports despite multiple verbal reminders. As the supervising officer, you wish to commence proceedings for \"General Inefficiency.\" According to disciplinary rules, what is the prerequisite before this can happen?",
+      "options": [
+        "The officer must have been issued at least one formal query.",
+        "The officer must have been warned in writing on three occasions.",
+        "The officer must be placed on immediate interdiction.",
+        "The officer must be transferred to a different school district."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Public Service Rules regarding discipline for \"General Inefficiency\" state that before formal removal proceedings can commence, the officer must have been warned of their shortcomings on three separate occasions in writing."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 12-14",
+      "question": "The FCT Secondary Education Board (SEB) was created in 2004 to achieve more effective management of senior secondary schools. According to its organizational structure, the Board carries out its mandate through how many major Divisions?",
+      "options": [
+        "Five (5)",
+        "Six (6)",
+        "Eight (8)",
+        "Ten (10)"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The FCT SEB is structured into eight (8) major divisions, including Administration, School Services, Monitoring & Evaluation, and Planning, Research & Statistics."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: You are part of the Quality Assurance team inspecting a Special Education center. You notice that the current teacher-pupil ratio in a classroom for learners with intellectual disabilities is 1:30. This ratio violates which specific provision of the National Policy on Education?",
+      "options": [
+        "The mandated teacher-pupil ratio for Special Schools is 1:10.",
+        "The mandated teacher-pupil ratio for Special Schools is 1:25.",
+        "Special Education must be taught exclusively by medical doctors.",
+        "Every special needs child must have a personal private tutor."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Section 7 (123c) of the NPE (2013) stipulates that for effective inclusive education and individualized attention, the teacher-pupil ratio in special schools shall be 1:10."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 12-14",
+      "question": "In the classification of official records, what is the primary purpose of the Numerical Index?",
+      "options": [
+        "To keep a record of all officers’ grade levels in the ministry.",
+        "To determine the subject or title of a file when it is referred to in correspondence by number only.",
+        "To track the movement of files from one office to another.",
+        "To arrange files in alphabetical order by the names of the officers."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The primary object of a numerical index is to serve as a reference to identify the subject or title of a file when only the file number is provided in correspondence."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: A Senior Education Officer is handling a file regarding a school land encroachment case that is currently in court. The officer's superior minutes \"K.I.V.\" on the latest correspondence. What is the correct supervisory action to take?",
+      "options": [
+        "Close the file and send it to the archives.",
+        "Process an immediate payment for legal fees.",
+        "Keep the matter under observation and monitor for future developments without closing the file.",
+        "Forward the file to the Minister of Education immediately."
+      ],
+      "correctAnswer": "C",
+      "explanation": "In Public Service communication, the abbreviation \"K.I.V.\" stands for \"Keep In View,\" indicating that the matter is ongoing and should be monitored for future action."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the National Policy on Education, which body is statutory-mandated to serve as the highest forum for formulating education policies in Nigeria, including for the FCT?",
+      "options": [
+        "The Federal Ministry of Education (FME)",
+        "The National Council on Education (NCE)",
+        "The Teachers’ Registration Council of Nigeria (TRCN)",
+        "The National Universities Commission (NUC)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The National Council on Education (NCE), which includes the Minister of Education and State Commissioners/FCT Secretary, is the highest body for formulating and coordinating education policies in Nigeria."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: During a monitoring visit to a multicultural urban primary school, a Senior Education Officer observes that the school has completely abandoned the \"language of the immediate environment\" in the first three years of Primary Education, using English exclusively. According to the National Policy on Education (2013), what is the correct policy interpretation the officer should provide to the Headteacher?",
+      "options": [
+        "English must be the exclusive medium of instruction from Primary 1 to ensure global competitiveness.",
+        "The medium of instruction shall be the language of the immediate environment for the first three years, with English taught as a subject.",
+        "Headteachers have the discretionary power to choose any language regardless of the community's monolingual status.",
+        "French and English should be used concurrently as media of instruction from Primary 1."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 2 (19d) of the NPE stipulates that in monolingual communities, the language of the immediate environment shall be the medium of instruction for the first three years, while English is introduced as a subject."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As a Principal Education Officer (PEO) supervising class promotions, you find a school using a ratio of 50:50 for Continuous Assessment (C.A.) and School Examinations. According to the National Policy on Education (2013), what is the mandated ratio for advancement between classes?",
+      "options": [
+        "30:70",
+        "60:40",
+        "40:60",
+        "20:80"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The NPE mandates that continuous assessment and school examinations shall be on a ratio of 40:60 and used as the basis for advancement from one class to another."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 12-14",
+      "question": "The FCT Secondary Education Board (SEB) was established in 2004 to ensure effective management of senior secondary schools. This board carries out its mandate through how many major Divisions?",
+      "options": [
+        "Six (6)",
+        "Eight (8)",
+        "Ten (10)",
+        "Twelve (12)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The FCT Secondary Education Board is structured into eight (8) major divisions, including Administration, School Services, and Monitoring & Evaluation."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: You are leading a Quality Assurance team at a Special Education center. You observe a classroom for learners with intellectual disabilities with a teacher-pupil ratio of 1:25. According to the standards in the National Policy on Education (2013), this ratio is:",
+      "options": [
+        "Compliant with the general basic education standards.",
+        "Non-compliant, as the teacher-pupil ratio in special schools shall be 1:10.",
+        "Non-compliant, as special education requires a 1:5 ratio for all categories.",
+        "Compliant, as special schools follow the same 1:35 ratio as regular primary schools."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 7 (123c) of the NPE explicitly states that the teacher-pupil ratio in special schools shall be 1:10 to ensure adequate individualized attention."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 5 (100c) of the National Policy on Education (2013), newly qualified teachers are required to serve a mandatory period of internship before full licensing. What is the duration of this internship?",
+      "options": [
+        "Six (6) months",
+        "Two (2) years",
+        "One (1) year",
+        "Three (3) years"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The policy mandates that newly qualified teachers shall serve a period of one (1) year internship before being professionally qualified and registered to practice."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: An instructional supervisor observes a teacher delivering a lesson that is purely theoretical and rote-based. Which instructional directive from the National Policy on Education (2013) should the supervisor cite to encourage improvement?",
+      "options": [
+        "Teaching shall be primarily teacher-centered for maximum control.",
+        "Teaching shall be practical, activity-based, experiential, and IT-supported.",
+        "Instruction should be delivered via radio and television only.",
+        "Lessons must follow a strict lecture format to ensure syllabus coverage."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The NPE emphasizes that to realize educational goals, teaching shall be learner-centered and must be practical, activity-based, experiential, and IT-supported."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 12-14",
+      "question": "The vision of the FCT Secondary Education Board is specifically designed to provide qualitative education and prepare children for a purposeful life within which age bracket?",
+      "options": [
+        "6 – 12 years",
+        "12 – 15 years",
+        "15 – 18 years",
+        "18 – 22 years"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The official vision of the FCT SEB is to provide qualitative senior secondary education for children between the ages of 15 and 18 years."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As a reporting officer preparing an Annual Performance Evaluation Report (APER) for a subordinate Education Officer, you have included adverse comments regarding their curriculum delivery. According to administrative guidelines, how must these comments be handled?",
+      "options": [
+        "They should be kept confidential and only shared with the promotion board.",
+        "The substance of the adverse comment must be conveyed to the officer in writing.",
+        "They should be announced during a general staff meeting.",
+        "They can only be recorded if the officer has served for at least ten years."
+      ],
+      "correctAnswer": "B",
+      "explanation": "APER guidelines specify that for the sake of fairness and improvement, any adverse comment on an officer’s work must be conveyed to them in writing."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 12-14",
+      "question": "Which of the following is NOT one of the four compulsory cross-cutting subjects mandated by the National Policy on Education (2013) for all Senior Secondary School students?",
+      "options": [
+        "English Language",
+        "General Mathematics",
+        "Civic Education",
+        "Social Studies"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Section 3 (38.1) lists the four compulsory subjects as English Language, General Mathematics, Civic Education, and one Trade/Entrepreneurship subject. Social Studies is a Basic Education subject."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 12-14",
+      "question": "In the administrative machinery of the Nigerian education system, which body is recognized as the highest forum for formulating and coordinating education policies at the national level?",
+      "options": [
+        "The Teachers’ Registration Council of Nigeria (TRCN)",
+        "The National Council on Education (NCE)",
+        "The FCT Education Secretariat",
+        "The Joint Consultative Committee on Education (JCCE)"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The National Council on Education (NCE), comprising the Minister of Education and State Commissioners/FCT Secretary, is the highest body for policy formulation."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As a Principal Education Officer (PEO) overseeing curriculum compliance in a Senior Secondary School, you discover a student is registered for ten (10) subjects for the upcoming WASSCE. According to the National Policy on Education (2013) criteria for selection of subjects, what is the correct professional directive to give the school’s guidance counselor?",
+      "options": [
+        "The student is allowed to take ten subjects if they are in the \"Gifted and Talented\" category.",
+        "The student must reduce their subjects to a minimum of eight (8) and a maximum of nine (9).",
+        "The student should be allowed to continue as long as they pay the extra registration fee.",
+        "The student must take at least twelve subjects to qualify for a university science course."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 3 (39b) of the National Policy on Education (2013) explicitly states that students are expected to take a minimum of eight (8) or a maximum of nine (9) subjects."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the National Policy on Education (2013), at what point should English Language progressively be used as the medium of instruction in a Primary School located in a monolingual community?",
+      "options": [
+        "From the first year of Primary Education (Primary 1).",
+        "Only at the Senior Secondary level.",
+        "From the fourth year of Primary Education (Primary 4).",
+        "Exclusively at the University level."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The policy stipulates that the medium of instruction for the first three years shall be the language of the immediate environment, and from the fourth year, English shall progressively be used as the medium of instruction."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: A Senior Education Officer is monitoring the implementation of Special Needs Education. The officer observes that a school has no specific provisions for learners with Albinism. When challenged, the school head claims Albinism is a medical, not an educational, category. According to Section 7 (118j) of the NPE (2013), how should the officer correct this?",
+      "options": [
+        "Albinism is strictly a medical condition and requires no educational intervention.",
+        "Albinism is recognized as a Special Needs category due to vision and skin problems and lack of self-esteem.",
+        "Special Needs categories only include physical blindness and deafness.",
+        "Albinism only requires specialized physical education classes."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The National Policy on Education (2013) specifically recognizes Albinos as a category of Special Needs Persons due to the vision and skin problems, as well as the psychological impact on self-esteem."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 12-14",
+      "question": "In the administrative structure of the FCT Secondary Education Board (SEB), which Division is directly responsible for coordinating the academic activities and the welfare of students in FCT senior secondary schools?",
+      "options": [
+        "Division of Administration",
+        "Division of Monitoring & Evaluation",
+        "Division of School Services",
+        "Division of Planning, Research & Statistics"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The Division of School Services within the FCT SEB is mandated to manage school-based operations, academic activities, and student-related services."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: During a Quality Assurance inspection, you find that a Technical College is only offering theory-based lessons. According to Section 3 (51c) of the NPE (2013), what is the mandated teacher-student ratio for effective participation in practical works in Technical Colleges?",
+      "options": [
+        "1:10",
+        "1:20",
+        "1:35",
+        "1:40"
+      ],
+      "correctAnswer": "B",
+      "explanation": "For effective participation of students in practical works within Technical Colleges, the policy mandates that the teacher-student ratio shall be kept at 1:20."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the National Policy on Education (2013), what is the primary objective of Quality Assurance Agencies established at Federal and State/FCT levels?",
+      "options": [
+        "To increase the cost of private school registration.",
+        "To set, maintain, and improve standards in all aspects of the school system.",
+        "To replace the National Council on Education.",
+        "To provide loans to newly qualified teachers."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 9 (148a) defines the goal of Quality Assurance Agencies as setting, maintaining, and improving standards across the entire school system through regular inspection and supervision."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: A Senior Education Officer is evaluating the transition process of students from Primary 6 to Junior Secondary School 1. The school is planning a common entrance examination. Based on Section 2 (24.1) of the NPE (2013), what is the correct policy regarding this transition?",
+      "options": [
+        "There shall be a mandatory national common entrance examination for all students.",
+        "Transition shall be based exclusively on the highest bidder in school fees.",
+        "There shall be no common entrance examination; transition shall be based on prescribed benchmarks set by the State/FCT.",
+        "Students must repeat Primary 6 if they do not pass a federal common entrance exam."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The policy states that there shall be no common entrance examination for transition from Primary to Junior Secondary School; instead, each State and the FCT shall make arrangements for smooth transition based on prescribed benchmarks."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 12-14",
+      "question": "The National Policy on Education (2013) identifies three specific target groups under Nomadic Education. Which of the following is NOT one of these groups?",
+      "options": [
+        "The nomadic pastoralists",
+        "The migrant fisher folks",
+        "The migrant farmers",
+        "The urban street hawkers"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Section 4 (73) of the NPE identifies the three target populations for Nomadic Education as nomadic pastoralists, migrant fisher folks, and migrant farmers."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As an instructional supervisor, you are reviewing the curriculum of a Nursery school. You find that they have 50 children assigned to one caregiver. According to the caregiver-infant ratio mandated in Section 2 (16f) of the NPE (2013), what should the ratio be for a Nursery?",
+      "options": [
+        "1:10",
+        "1:25",
+        "1:35",
+        "1:40"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy stipulates that ECCDE centers must adopt a caregiver-infant ratio of 1:10 for Crèches and 1:25 for Nurseries."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the National Policy on Education (2013), what is the stated goal of Assessment at all levels of education in Nigeria?",
+      "options": [
+        "To ensure that only students from wealthy backgrounds pass.",
+        "To eliminate the need for classroom teachers.",
+        "To accurately measure the abilities of students and improve learning.",
+        "To provide a basis for increasing the national debt."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 9 (151) states that the goals of assessment include accurately measuring student abilities, enhancing global competitiveness, and improving learning"
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 12-14",
+      "question": "An Education Officer (GL 10) is being assessed for the year. During the evaluation period, the officer served under three different departments. According to the guidelines in the Annual Performance Evaluation Report (APER), who is the correct Reporting Officer?",
+      "options": [
+        "The Director of Administration and Finance (DAF).",
+        "The immediate superior officer under whom the officer worked for the substantial part of the reporting period.",
+        "The head of the department where the officer is currently serving on the last day of the year.",
+        "The most senior Director in the Secretariat headquarters."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Administrative guidelines specify that if an officer has served in more than one department, the reporting officer shall be the immediate superior officer under whom they worked for the substantial part of the normal period the report covers."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 12-14",
+      "question": "In the administrative machinery of the Nigerian education system, which body is recognized as the highest forum for formulating and coordinating education policies at the national level?",
+      "options": [
+        "The Teachers’ Registration Council of Nigeria (TRCN).",
+        "The Joint Consultative Committee on Education (JCCE).",
+        "The National Council on Education (NCE).",
+        "The Federal Ministry of Education (FME)."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The National Council on Education (NCE), comprising the Minister of Education and State Commissioners/FCT Secretary, is the highest body for formulating and coordinating education policies in Nigeria."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 9 (148) of the National Policy on Education (2013), what is the primary goal of Quality Assurance Agencies established at the Federal and State levels?",
+      "options": [
+        "To generate revenue for the Ministry through private school registration fees.",
+        "To manage the payroll and promotion of all classroom teachers.",
+        "To provide matching grants for the construction of school laboratories.",
+        "To set, maintain, and improve standards in all aspects of the school system."
+      ],
+      "correctAnswer": "D",
+      "explanation": "The policy defines the goal of Quality Assurance Agencies as setting, maintaining, and improving standards across the entire school system through regular inspection and continuous supervision [148a, 148b]."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 12-14",
+      "question": "During a supervisory visit to a cluster of Early Child Care Development and Education (ECCDE) centers, a Monitoring Officer finds a Nursery section with a caregiver-infant ratio of 1:45. Based on Section 2 (16f) of the NPE (2013), what is the correct professional recommendation?",
+      "options": [
+        "The center must reduce the ratio to 1:25 for the Nursery section.",
+        "The ratio is acceptable for Nursery-age children if they are not in a crèche.",
+        "The center must immediately convert the Nursery to a Primary 1 class.",
+        "The caregiver-infant ratio for Nursery should be increased to 1:50 to save costs."
+      ],
+      "correctAnswer": "A",
+      "explanation": "The National Policy on Education mandates that ECCDE centers adopt a caregiver-infant ratio of 1:10 for Crèches and 1:25 for Nurseries [16f]."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 12-14",
+      "question": "In line with the National Policy on Education (2013), which of the following is NOT a goal of Educational Support Services?",
+      "options": [
+        "To enhance access to learning and promote in-service education.",
+        "To make learning experiences more meaningful and realistic for children.",
+        "To serve as a mechanism for automatic annual salary increases for all staff.",
+        "To develop and promote effective use of innovative materials in schools."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The goals of educational support services include enhancing learning access, promoting competence, and making experiences realistic, but they do not include the automatic administration of salary increases."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 12-14",
+      "question": "A Senior Education Officer is coordinating a professional development seminar for regular classroom teachers to support inclusive education. According to Section 7 (123) of the NPE (2013), what should be a core component of this special education training?",
+      "options": [
+        "Advanced administrative accounting for school bursars.",
+        "Principles of clinical surgery and medical diagnosis.",
+        "Specialized university-level leadership training for Principals.",
+        "Braille reading and writing/mobility training for inclusive classroom teachers."
+      ],
+      "correctAnswer": "D",
+      "explanation": "The policy stipulates that special education training and re-training for regular school teachers should include skills like Braille reading, sign language, and mobility training to ensure effective inclusive education [123a]."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 8 (127) of the National Policy on Education (2013), how should the \"School Library\" be integrated into the daily educational program?",
+      "options": [
+        "It should be used exclusively for storing used textbooks and broken furniture.",
+        "It should be an optional weekend activity for interested senior students.",
+        "A weekly library period shall be part of the school curriculum to aid learning.",
+        "Access should be restricted to teachers to prevent loss of security documents."
+      ],
+      "correctAnswer": "C",
+      "explanation": "The policy states that the library is at the heart of the education enterprise and that a weekly library period shall be part of the school curriculum to aid learning activities [127i-b]."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 12-14",
+      "question": "According to the National Policy on Education (2013), what is the mandated teacher-pupil ratio for Primary Education to ensure effective teaching and learning?",
+      "options": [
+        "1:10",
+        "1:35",
+        "1:25",
+        "1:40"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy stipulates that for effective teaching and learning at the Primary level, the teacher-pupil ratio shall be 1:35 [19f]."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: An instructional supervisor is reviewing the curriculum of a Senior Secondary School. The Principal argues that \"Information Technology\" is an elective subject. Based on the NPE (2013), what is the correct policy position regarding IT at the Basic and Post-Basic levels?",
+      "options": [
+        "Government shall provide IT facilities and teaching shall be IT-supported at all levels.",
+        "IT is strictly for Vocational Enterprise Institutions (VEIs).",
+        "IT is only a requirement at the University level to ensure global competitiveness.",
+        "IT is a compulsory subject only for students in the Science and Mathematics field."
+      ],
+      "correctAnswer": "A",
+      "explanation": "The NPE recognizes the prominent role of IT and mandates that teaching shall be IT-supported to enhance knowledge and skills necessary for the knowledge-driven world at all levels [29, 65c]."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: A Senior Education Officer is supervising the transition of learners from the 10th year of formal schooling (Junior Secondary 3). According to Section 3 (35) of the NPE (2013), what is the correct definition of \"Post-Basic Education and Career Development\"?",
+      "options": [
+        "Education received after the first degree for professional specialization.",
+        "Education received after 10 years of formal schooling and passing the BECE.",
+        "Vocational training for street hawkers who have dropped out of Primary school.",
+        "Education received after 6 years of Primary school for children aged 12-15."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Post-Basic Education is defined as the education children receive after the successful completion of ten years of formal schooling and passing the Basic Education Certificate Examination (BECE)"
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 9 (151) of the National Policy on Education (2013), which of the following is stated as a primary goal of Assessment at all levels of the Nigerian education system?",
+      "options": [
+        "To provide a basis for the allocation of school uniforms.",
+        "To accurately measure the abilities of students and improve learning.",
+        "To ensure that only private schools receive government grants.",
+        "To eliminate the use of Information Technology in classrooms."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy states that the goals of assessment include accurately measuring student abilities, improving learning, and enhancing the global competitiveness of Nigerian educational products."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 12-14",
+      "question": "In recognition of the pivotal role of quality teachers, the National Policy on Education (2013) stipulates that the minimum qualification for entry into the teaching profession in Nigeria shall be:",
+      "options": [
+        "West African Senior School Certificate (WASSC)",
+        "Bachelor’s Degree in Education (B.Ed)",
+        "Nigeria Certificate in Education (NCE)",
+        "Postgraduate Diploma in Education (PGDE)"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 5 (92b) of the NPE explicitly states that the minimum qualification for entry into the teaching profession shall be the Nigeria Certificate in Education (NCE)."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 12-14",
+      "question": "The FCT Education Secretariat is a self-accounting entity. According to its administrative structure, the Mandate Secretary who heads the Secretariat is the equivalent of which of the following in a State Ministry of Education?",
+      "options": [
+        "A Director of Administration and Finance (DAF)",
+        "A Permanent Secretary",
+        "A State Commissioner for Education",
+        "A Local Government Education Authority Chairman"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Official Secretariat documentation specifies that the Mandate Secretary is the equivalent of a Commissioner in a State’s Ministry of Education."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: As a Quality Assurance Officer conducting a whole-school evaluation, you are required to perform your primary responsibility. According to Section 9 (149) of the NPE (2013), what is your primary technical duty?",
+      "options": [
+        "To process the payroll for the school’s non-teaching staff.",
+        "To undertake inspection visits and disseminate information about effective teaching methods.",
+        "To sell curriculum materials and textbooks directly to parents.",
+        "To act as the Chairman of the School-Based Management Committee."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The NPE defines the primary responsibility of Quality Assurance Officers as undertaking inspection visits, monitoring school quality, and disseminating information on tested effective teaching methods."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 2 (16f) of the National Policy on Education (2013), what is the mandated caregiver-infant ratio that ECCDE centers must adopt for the Nursery section?",
+      "options": [
+        "1:10",
+        "1:25",
+        "1:35",
+        "1:40"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy stipulates that ECCDE centers shall adopt a caregiver-infant ratio of 1:10 for Crèches and 1:25 for Nurseries."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 12-14",
+      "question": "Which of the following is NOT one of the four compulsory cross-cutting subjects for all Senior Secondary School students as listed in Section 3 (38.1) of the NPE (2013)?",
+      "options": [
+        "General Mathematics",
+        "Civic Education",
+        "One Trade/Entrepreneurship Subject",
+        "Social Studies"
+      ],
+      "correctAnswer": "D",
+      "explanation": "The four compulsory subjects are English Language, General Mathematics, Civic Education, and one Trade/Entrepreneurship subject. Social Studies is a Basic Education subject, not a Senior Secondary core requirement."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: An instructional supervisor is auditing a school’s \"Special Needs\" register. The school head has excluded a student with Albinism, claiming they do not fit the category. According to Section 7 (118j) of the NPE (2013), how should the supervisor respond?",
+      "options": [
+        "Agree with the head; Albinism is strictly a medical issue.",
+        "Explain that Albinos are recognized as a special needs category due to vision, skin problems, and self-esteem challenges.",
+        "Classify the student as \"Gifted and Talented\" instead.",
+        "Advise that the student be sent to a vocational enterprise institution."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The NPE explicitly recognizes Albinos as a category of Special Needs Persons due to vision and skin problems, as well as the myths and stigmatization surrounding the condition."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 12-14",
+      "question": "According to Section 2 (24.1) of the National Policy on Education (2013), what is the policy regarding the transition from Primary 6 to Junior Secondary School (JSS 1)?",
+      "options": [
+        "Transition shall be based on a mandatory national common entrance examination.",
+        "There shall be no common entrance examination; transition shall be based on prescribed State/FCT benchmarks.",
+        "Students must attend a private tutorial center for six months before transition.",
+        "Transition is only allowed for students who choose a Trade subject."
+      ],
+      "correctAnswer": "B",
+      "explanation": "The policy states that there shall be no common entrance examination for transition from Primary to Junior Secondary School; instead, each State and the FCT make arrangements based on prescribed benchmarks."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 12-14",
+      "question": "Which statutory body is mandated by the National Policy on Education to register teachers and regulate the teaching profession and practice at all levels of the Nigerian education system?",
+      "options": [
+        "National Teachers’ Institute (NTI)",
+        "Nigerian Union of Teachers (NUT)",
+        "Teachers’ Registration Council of Nigeria (TRCN)",
+        "National Universities Commission (NUC)"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 5 (100a) of the NPE mandates the TRCN to continue to register teachers and regulate teaching profession and practice in Nigeria."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 12-14",
+      "question": "Scenario: An Education Officer (GL 12) is being appraised. During the year, the officer served 4 months in the Department of School Services and 8 months in the Department of Monitoring and Evaluation. According to the APER guidelines, who should be the Reporting Officer?",
+      "options": [
+        "The Director of School Services.",
+        "The immediate superior officer in the Department of Monitoring and Evaluation.",
+        "Both Departmental heads must write a joint report.",
+        "The Mandate Secretary of the Education Secretariat."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Administrative guidelines stipulate that if an officer has served in more than one department, the reporting officer shall be the immediate superior under whom the officer worked for the substantial part (the majority) of the reporting period"
+    }
+  ],
+  "GL 15-16": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 15-16",
+      "question": "A State Government intends to introduce a new competency-based curriculum across all public schools within six months. Evidence suggests that less than 30% of teachers have received adequate training. As Director of Curriculum Services, what should be your MOST appropriate recommendation?",
+      "options": [
+        "Proceed immediately because curriculum reforms should not be delayed",
+        "Restrict implementation to urban schools",
+        "Suspend all curriculum reforms indefinitely",
+        "Phase implementation while prioritizing teacher preparation and support"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Successful curriculum reform depends heavily on teacher readiness. A phased implementation strategy balances reform objectives with implementation capacity and minimizes systemic disruption."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 15-16",
+      "question": "An inspection report reveals that examination malpractice has become widespread in schools that consistently rank among the highest performers in the state. What should be your PRIMARY concern?",
+      "options": [
+        "The integrity and credibility of the education system",
+        "The schools' public reputation",
+        "The possibility of media criticism",
+        "The reduction in school rankings"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The legitimacy of educational outcomes depends on integrity. Once public confidence in assessment systems is undermined, educational quality indicators become unreliable."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 15-16",
+      "question": "A district consistently requests additional funding despite underutilizing previous budget allocations. Before recommending increased funding, you should FIRST:",
+      "options": [
+        "Compare the district's budget with neighboring districts",
+        "Review expenditure efficiency and implementation capacity",
+        "Approve the request because educational funding is always beneficial",
+        "Request political approval"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Strategic resource management requires determining whether existing resources are being effectively utilized before recommending additional allocations."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 15-16",
+      "question": "A major donor offers substantial funding for ICT infrastructure but insists that the intervention excludes rural schools because implementation costs are higher. What is the MOST appropriate response?",
+      "options": [
+        "Accept the offer immediately",
+        "Reject all donor support",
+        "Negotiate a more equitable implementation framework",
+        "Restrict participation to high-performing schools"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Senior educational leaders should leverage partnerships while safeguarding equity and access principles."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 15-16",
+      "question": "A Principal consistently achieves strong examination results but has numerous complaints regarding staff intimidation, suppression of innovation, and poor morale. How should his performance be assessed?",
+      "options": [
+        "Effective, because examination outcomes are satisfactory",
+        "Ineffective, because staff morale is the only important factor",
+        "Outstanding, because discipline requires strict leadership",
+        "Mixed, because leadership effectiveness includes organizational health and educational outcomes"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Educational leadership involves achieving results while sustaining a positive organizational climate that supports long-term improvement."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 15-16",
+      "question": "A State records a significant increase in enrolment rates but declining literacy and numeracy outcomes. Which conclusion is MOST justified?",
+      "options": [
+        "Educational quality may not be keeping pace with expanded access",
+        "Increased enrolment automatically improves learning outcomes",
+        "Literacy and numeracy assessments should be discontinued",
+        "The education system is performing exceptionally well"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Access and quality are distinct dimensions of educational performance. Expansion without quality safeguards may lead to declining learning outcomes."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 15-16",
+      "question": "A Governor demands immediate publication of school rankings based solely on examination results. As Director of Quality Assurance, your advice should be that rankings should:",
+      "options": [
+        "Be delayed indefinitely",
+        "Include multiple indicators of school effectiveness",
+        "Exclude all examination data",
+        "Focus exclusively on pass rates"
+      ],
+      "correctAnswer": "B",
+      "explanation": "School effectiveness extends beyond examination performance and should include contextual, process, and value-added measures."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 15-16",
+      "question": "During implementation of a major reform, district officers report resistance from teachers and school leaders. Which approach is MOST likely to secure sustainable change?",
+      "options": [
+        "Replace all resistant personnel",
+        "Suspend implementation permanently",
+        "Increase penalties for non-compliance",
+        "Strengthen stakeholder engagement and capacity-building activities"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Sustainable reform depends on ownership, understanding, and capacity rather than coercion."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 15-16",
+      "question": "An education sector review shows that schools receiving the largest budgets do not necessarily achieve the best outcomes. The finding suggests that:",
+      "options": [
+        "Educational funding should be abolished",
+        "Budget allocation should be based on political influence",
+        "Resource utilization is as important as resource availability",
+        "High-performing schools need less accountability"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Educational effectiveness depends not only on resources but also on how efficiently and strategically they are used."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 15-16",
+      "question": "A state-wide teacher development programme must be implemented with limited resources. Which group should receive priority attention?",
+      "options": [
+        "Schools with the greatest instructional challenges and weakest learner outcomes",
+        "Schools nearest to the Ministry headquarters",
+        "Schools that request support first",
+        "Schools with the highest examination scores"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Strategic targeting maximizes impact by directing scarce resources toward areas of greatest need."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 15-16",
+      "question": "Following widespread flooding, many schools are unable to operate normally. Which principle should guide educational decision-making?",
+      "options": [
+        "Maintaining administrative routines regardless of circumstances",
+        "Conducting examinations on schedule regardless of access issues",
+        "Balancing continuity of learning, equity, and learner welfare",
+        "Suspending all educational activities until reconstruction is completed"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Crisis leadership requires balancing educational continuity with safety, equity, and well-being considerations."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 15-16",
+      "question": "A policy has been implemented for three years without any measurable improvement in outcomes. What should be the MOST appropriate leadership response?",
+      "options": [
+        "Expand the policy nationally",
+        "Continue implementation without review",
+        "Attribute the failure solely to school leaders",
+        "Conduct a comprehensive policy evaluation and redesign if necessary"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Evidence-based leadership requires periodic evaluation and willingness to adjust policies when expected outcomes are not achieved."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 15-16",
+      "question": "An inspector discovers that schools are spending excessive time preparing for inspections rather than improving teaching and learning. What does this suggest?",
+      "options": [
+        "Inspection systems may be encouraging compliance rather than improvement",
+        "Inspection frequency should be doubled",
+        "Schools should be sanctioned immediately",
+        "Inspection reports should be discontinued"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Quality assurance systems should drive improvement, not merely administrative compliance."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 15-16",
+      "question": "A district reports a 100% teacher deployment rate, yet many schools remain understaffed in Mathematics and Science. What is the MOST likely issue?",
+      "options": [
+        "Excessive funding",
+        "Curriculum overload",
+        "Weak supervision",
+        "Inequitable teacher distribution and workforce planning"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Aggregate deployment figures may conceal subject-specific shortages and allocation inefficiencies."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior education officer must choose between two initiatives: one is highly visible politically but has limited educational impact; the other is less visible but strongly supported by evidence and likely to improve learning outcomes. Which option should be recommended?",
+      "options": [
+        "Divide resources equally between both initiatives",
+        "Recommend the politically attractive initiative",
+        "Recommend the evidence-based initiative while managing stakeholder expectations",
+        "Delay both initiatives indefinitely"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Strategic public-sector leadership requires prioritizing interventions that produce meaningful educational benefits while maintaining stakeholder confidence."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 15-16",
+      "question": "A state invests heavily in classroom technology, yet independent evaluations show no significant improvement in learner outcomes after three years. What is the MOST reasonable conclusion?",
+      "options": [
+        "Technology investments should be discontinued permanently",
+        "Technology alone does not guarantee improved learning outcomes",
+        "Teachers are solely responsible for the failure",
+        "Examination standards should be lowered"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Technology is an enabler, not a substitute for effective pedagogy, leadership, curriculum implementation, and teacher competence."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 15-16",
+      "question": "An investigation reveals that schools consistently submit inflated enrolment figures to attract additional funding. What is the GREATEST risk posed by this practice?",
+      "options": [
+        "Increased administrative workload",
+        "Reduced media coverage",
+        "Distortion of educational planning and resource allocation",
+        "Delayed school inspections"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Reliable data is essential for planning, budgeting, teacher deployment, and infrastructure decisions."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 15-16",
+      "question": "A major educational reform is launched without consultation with school leaders and teachers. Which outcome is MOST likely?",
+      "options": [
+        "Immediate system-wide success",
+        "Reduced implementation ownership and increased resistance",
+        "Improved stakeholder confidence",
+        "Faster policy institutionalization"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Successful reform requires stakeholder engagement, ownership, and capacity building."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 15-16",
+      "question": "A district records impressive examination pass rates but extremely high dropout rates. Which interpretation is MOST appropriate?",
+      "options": [
+        "Educational performance is satisfactory",
+        "Examination results alone are insufficient indicators of system effectiveness",
+        "Dropout rates have no relationship with quality",
+        "The district should receive automatic commendation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Educational quality must be assessed through multiple indicators, not examination results alone."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 15-16",
+      "question": "A state faces severe teacher shortages in rural communities while urban schools remain overstaffed. Which intervention is MOST strategic?",
+      "options": [
+        "Recruit additional teachers exclusively for urban schools",
+        "Close rural schools temporarily",
+        "Develop a targeted deployment and retention strategy for underserved areas",
+        "Allow individual schools to recruit independently"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Strategic workforce planning should address inequitable distribution of teachers."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 15-16",
+      "question": "A policy requires all schools to submit monthly performance reports. After one year, reporting compliance is high, but educational outcomes remain unchanged. What does this suggest?",
+      "options": [
+        "Reporting systems may be emphasizing compliance rather than improvement",
+        "More reporting templates are required",
+        "School leaders should submit reports weekly",
+        "Educational outcomes are unrelated to leadership"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Monitoring systems must generate actionable improvement, not merely administrative compliance."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 15-16",
+      "question": "Following a major examination malpractice scandal, public confidence in the education system declines significantly. What should be the FIRST strategic priority?",
+      "options": [
+        "Improve public relations campaigns",
+        "Suspend all examinations indefinitely",
+        "Strengthen assessment integrity and accountability systems",
+        "Publish higher pass rates"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Public trust can only be restored through credible reforms and enforcement."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 15-16",
+      "question": "A donor proposes funding only schools with strong performance records. What is the strongest educational concern?",
+      "options": [
+        "Funding may reinforce existing inequalities",
+        "High-performing schools should always receive priority",
+        "Donor funding should always be rejected",
+        "Performance data should be discontinued"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Educational equity requires balancing excellence with support for disadvantaged schools."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 15-16",
+      "question": "A state experiences rapid growth in enrolment but infrastructure expansion remains stagnant. What is the MOST likely consequence?",
+      "options": [
+        "Improved instructional quality",
+        "Reduced demand for teachers",
+        "Increased overcrowding and pressure on learning resources",
+        "Automatic improvement in literacy outcomes"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Growth without infrastructure investment often undermines learning conditions."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 15-16",
+      "question": "An evaluation reveals that many schools achieve compliance targets but fail to improve learner outcomes. What does this indicate?",
+      "options": [
+        "Compliance indicators may not adequately measure educational effectiveness",
+        "Compliance should become the only performance measure",
+        "Learning outcomes are less important than reporting requirements",
+        "School inspections should be abolished"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Educational systems should focus on meaningful outcomes, not merely procedural compliance."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior education officer must decide whether to expand a successful pilot programme statewide. Which evidence is MOST important?",
+      "options": [
+        "Testimonials from a few school principals",
+        "Political support from influential stakeholders",
+        "Reliable evidence demonstrating measurable impact and scalability",
+        "Media popularity"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Scaling interventions requires evidence of effectiveness and feasibility."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 15-16",
+      "question": "A district repeatedly performs poorly despite receiving substantial support. Which leadership response is MOST appropriate?",
+      "options": [
+        "Continue existing interventions without review",
+        "Conduct a diagnostic assessment to identify root causes",
+        "Increase funding automatically",
+        "Reduce monitoring activities"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Effective leadership seeks to understand underlying causes before prescribing solutions."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 15-16",
+      "question": "A state introduces Artificial Intelligence tools into schools. Which governance concern should receive immediate attention?",
+      "options": [
+        "Student access to entertainment applications",
+        "Data privacy, ethical use, and equitable access",
+        "School uniform compliance",
+        "Classroom furniture design"
+      ],
+      "correctAnswer": "B",
+      "explanation": "AI integration must address ethics, privacy, security, and equity considerations."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 15-16",
+      "question": "An education system focuses heavily on examination preparation at the expense of broader competencies. What risk does this create?",
+      "options": [
+        "Improved innovation and creativity",
+        "Narrow learning experiences and reduced holistic development",
+        "Increased curriculum flexibility",
+        "Stronger critical-thinking skills"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Overemphasis on examinations may undermine broader educational goals."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry introduces a new accountability framework linking school performance to leadership evaluations. Which safeguard is MOST important?",
+      "options": [
+        "Using examination results as the sole performance indicator",
+        "Ignoring contextual differences among schools",
+        "Incorporating multiple performance indicators and contextual factors",
+        "Limiting evaluations to annual inspections"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Fair accountability systems must recognize multiple dimensions of performance and context."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 15-16",
+      "question": "A Commissioner directs that all schools must achieve a 95% pass rate within one year. Available data show that learning levels vary significantly across districts. As Director of School Services, your BEST response is to:",
+      "options": [
+        "Instruct schools to comply immediately",
+        "Recommend differentiated performance targets linked to baseline data",
+        "Reduce examination standards",
+        "Exclude low-performing schools from reporting"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Strategic leaders align targets with evidence. Unrealistic uniform targets often encourage data manipulation rather than improvement."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 15-16",
+      "question": "An external evaluation finds that schools are complying with most regulations, yet student learning outcomes remain stagnant. What does this MOST likely indicate?",
+      "options": [
+        "Compliance is not necessarily translating into instructional effectiveness",
+        "Regulations should be abolished",
+        "School leaders are underperforming",
+        "Learners are solely responsible for poor outcomes"
+      ],
+      "correctAnswer": "A",
+      "explanation": "A mature education system distinguishes between compliance indicators and learning indicators."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 15-16",
+      "question": "A district's examination results improve dramatically in a single year, but classroom observation data, attendance records, and continuous assessment scores show no corresponding improvement. Your FIRST action should be to:",
+      "options": [
+        "Publicly commend the district",
+        "Recommend expansion of its practices",
+        "Validate the data before drawing conclusions",
+        "Replace district leadership"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Senior officers must investigate anomalies before making policy or management decisions."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 15-16",
+      "question": "A severe teacher shortage exists. You can either recruit 500 unqualified teachers immediately or recruit 250 qualified teachers within six months. Which option is MOST defensible?",
+      "options": [
+        "Recruit 500 unqualified teachers immediately",
+        "Recruit 250 qualified teachers while implementing interim support measures",
+        "Suspend schooling until vacancies are filled",
+        "Allow schools to determine their own standards"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Educational quality depends significantly on teacher competence. Strategic leaders balance urgency with quality."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 15-16",
+      "question": "A policy proposal would increase enrolment substantially but is likely to widen achievement gaps between urban and rural learners. Which principle should guide your advice?",
+      "options": [
+        "Access should always outweigh equity",
+        "Equity should always outweigh access",
+        "Political feasibility should be the only consideration",
+        "Access and equity should be pursued simultaneously"
+      ],
+      "correctAnswer": "D",
+      "explanation": "High-level policy decisions should avoid creating gains for one group at the expense of another."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 15-16",
+      "question": "An inspection team recommends sanctions against a school based on a single visit. The school disputes the findings and provides contrary evidence. What should a senior officer do?",
+      "options": [
+        "Uphold the sanctions immediately",
+        "Ignore the inspection report",
+        "Review all available evidence before making a determination",
+        "Delegate the matter to the school"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Natural justice and evidence-based administration require verification before consequential decisions are taken."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 15-16",
+      "question": "The Ministry can fund only one intervention this year: a statewide publicity campaign on education or a targeted literacy intervention in the lowest-performing districts. Which should receive priority?",
+      "options": [
+        "The literacy intervention",
+        "The publicity campaign",
+        "Both should receive equal funding",
+        "Neither should be funded"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Where resources are constrained, priority should be given to interventions with the strongest likelihood of improving learning outcomes."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 15-16",
+      "question": "A school system has become heavily dependent on donor funding. Several major grants are scheduled to end within two years. What is the MOST strategic concern?",
+      "options": [
+        "Media reaction",
+        "Long-term sustainability of programmes",
+        "Donor satisfaction",
+        "Procurement procedures"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Strategic leaders focus on sustainability and continuity beyond external funding cycles."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 15-16",
+      "question": "A district consistently achieves high examination results but records high dropout rates among disadvantaged learners. Which conclusion is MOST appropriate?",
+      "options": [
+        "The district is unquestionably successful",
+        "Examination results are the only valid indicator",
+        "Educational effectiveness should be assessed using broader outcome measures",
+        "Dropout rates are irrelevant"
+      ],
+      "correctAnswer": "C",
+      "explanation": "High performance with high exclusion may indicate systemic weaknesses hidden by aggregate results."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 15-16",
+      "question": "During implementation of a major reform, evidence shows that 80% of schools have adopted required procedures, but only 30% demonstrate actual improvement in teaching practices. What should concern you MOST?",
+      "options": [
+        "Reform communication was inadequate",
+        "Adoption has not translated into meaningful implementation",
+        "School leaders are resistant",
+        "The reform should be abandoned"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Senior leaders distinguish between compliance and impact. Sustainable reform is measured by improvements in teaching and learning, not procedural adoption alone."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 15-16",
+      "question": "A State Government is preparing its next Education Sector Plan. Analysis shows that while enrolment has improved significantly, learning poverty remains high. To align most closely with SDG 4, which strategic priority should receive the greatest emphasis?",
+      "options": [
+        "Increasing the number of education conferences",
+        "Expanding school infrastructure only",
+        "Ensuring inclusive and equitable quality learning outcomes",
+        "Increasing administrative staffing levels"
+      ],
+      "correctAnswer": "C",
+      "explanation": "SDG 4 emphasizes not only access but also equitable, inclusive, and quality learning outcomes. Modern education systems are increasingly judged by what learners know and can do."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 15-16",
+      "question": "A proposal is made to deploy Artificial Intelligence (AI)-powered learning platforms across all public schools. However, only 35% of schools have reliable internet connectivity. As Director of Educational Technology, your BEST recommendation is to:",
+      "options": [
+        "Implement the programme immediately in all schools",
+        "Reject educational technology initiatives until universal connectivity is achieved",
+        "Begin with a phased implementation linked to infrastructure readiness and equity safeguards",
+        "Restrict deployment to elite schools"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Innovation without readiness often increases inequality. Strategic implementation balances innovation, feasibility, and equitable access."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the National Policy on Education, emphasis is increasingly being placed on skills acquisition, entrepreneurship, and employability. During curriculum review, which proposal should receive highest priority?",
+      "options": [
+        "Expanding memorization-based assessment",
+        "Strengthening competency-based and problem-solving learning experiences",
+        "Reducing practical learning activities",
+        "Increasing examination content coverage only"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Contemporary education policy increasingly prioritizes competencies, innovation, adaptability, and lifelong learning over rote knowledge acquisition."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 15-16",
+      "question": "A donor offers to finance a large-scale EdTech programme but requires the Ministry to discontinue funding for teacher professional development. What should be your position?",
+      "options": [
+        "Accept because technology can replace teachers",
+        "Reject all external funding",
+        "Accept temporarily and review later",
+        "Decline the condition because teacher effectiveness remains central to educational quality"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Research consistently shows that technology is most effective when complemented by capable teachers rather than viewed as a substitute for them."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 15-16",
+      "question": "A State introduces a policy requiring all schools to report educational performance through a digital dashboard. After one year, reporting compliance reaches 98%, but learner outcomes remain unchanged. What is the MOST important lesson?",
+      "options": [
+        "Data systems alone do not improve education",
+        "The dashboard should be abolished",
+        "Schools should submit more reports",
+        "Compliance should be the primary objective"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Educational innovation creates value only when data are used to improve decision-making and instructional practice."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 15-16",
+      "question": "A major objective of SDG 4 is \"leaving no one behind.\" During budget allocation, which proposal best reflects this principle?",
+      "options": [
+        "Equal funding for every school regardless of need",
+        "Additional support for disadvantaged and underserved learners",
+        "Prioritizing only high-performing schools",
+        "Allocating resources according to examination rankings"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Equity-based funding seeks to reduce disparities by directing resources to learners and communities facing the greatest barriers."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 15-16",
+      "question": "A State plans to introduce blended learning following lessons from recent emergencies. Which factor is MOST critical for long-term success?",
+      "options": [
+        "Purchasing devices only",
+        "Increasing school fees",
+        "Reducing face-to-face instruction permanently",
+        "Integrating technology, teacher capacity, content quality, and learner support"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Blended learning succeeds when technology, pedagogy, content, and support systems work together."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry is considering replacing annual school inspections with real-time data analytics and remote monitoring systems. Which approach is MOST appropriate?",
+      "options": [
+        "Eliminate all physical inspections",
+        "Retain only traditional inspections",
+        "Integrate data analytics with targeted quality assurance visits",
+        "Delegate all monitoring responsibilities to schools"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Modern quality assurance increasingly combines technology-enabled monitoring with professional verification and support."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 15-16",
+      "question": "A review of education sector performance reveals that girls' enrolment has improved significantly, but transition rates into STEM pathways remain low. Which intervention would best support SDG commitments and national development goals?",
+      "options": [
+        "Increase promotional campaigns only",
+        "Reduce STEM curriculum requirements",
+        "Introduce gender-responsive STEM support programmes and mentoring",
+        "Restrict STEM enrolment to top-performing schools"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Educational leaders should focus not only on participation but also on progression, inclusion, and opportunities in strategic fields."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 15-16",
+      "question": "The Federal Government launches a policy encouraging evidence-based decision-making across the education sector. As a Director, which practice best demonstrates compliance with this policy?",
+      "options": [
+        "Making decisions primarily on historical precedent",
+        "Relying on stakeholder opinions alone",
+        "Prioritizing politically attractive interventions",
+        "Using reliable data, research findings, and programme evaluations to guide decisions"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Evidence-informed leadership is a defining characteristic of modern public-sector education management and improves accountability, effectiveness, and resource utilization."
+    }
+  ]
+};
+</script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "premium",
+  "storageKey": "education_mock_premium_v1",
+  "platformHeader": "Emerald Digital Academy Premium CBT",
+  "courseTitle": "Education Officers Cadre CBT Mock Examinations",
+  "createdBy": "Jacinta Njideka Ewuzie",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 25,
+  "reviewMinutes": 0,
+  "sessionPassword": "EDA-EHO-91468327",
+  "examStartTime": "2026-06-22T08:00:00+01:00",
+  "hardCutoff": "2026-07-08T23:59:00+01:00"
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 50) throw new Error(`Expected 50 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  if (APP.mode === "premium") {
+    return APP.config.hardCutoff ? new Date(APP.config.hardCutoff).getTime() : Number.MAX_SAFE_INTEGER;
+  }
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "Retake allowed within live window";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}. Retake is allowed within this window.`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState() {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber: APP.mode === "preview" ? incrementAttempts() : 1,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!window.QUESTION_BANK || typeof window.QUESTION_BANK !== "object") {
+    return renderLanding(`<div class="banner">Question bank failed to load. Keep <strong>questions-bank.js</strong> in the same folder as this file and reopen the page.</div>`);
+  }
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (!Array.isArray(window.QUESTION_BANK[gradeLevel]) || window.QUESTION_BANK[gradeLevel].length === 0) {
+    return renderLanding(`<div class="banner">No questions were found for the selected grade level.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      clearPreviewSession();
+    }
+  }
+
+  initFreshState();
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = buildSessionQuestions(gradeLevel);
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Preview Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = APP.mode === "premium" ? "Untimed until expiry" : String(APP.config.reviewMinutes) + " minutes";
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
